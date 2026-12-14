@@ -17,6 +17,7 @@ class and id uses the `uks-` prefix so the two can never clash.
 | `pages/heritage.html` | Heritage, Culture &amp; Creative Industries Zone, with Day One and Day Two programme tabs. |
 | `pages/healthcare.html` | Healthcare Day, with Cinema Stage and Roundtable Room programme groups. |
 | `pages/education.html` | Education &amp; Place Day. |
+| `pages/community-led-regeneration.html` | Community Led Regeneration Day (`data-page="community-led-regeneration"`). |
 
 Served by GitHub Pages: `https://deividuska.github.io/ukreiif-streams/`
 

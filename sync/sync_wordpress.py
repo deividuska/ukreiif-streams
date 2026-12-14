@@ -34,6 +34,7 @@ STREAMS = [
     {'name': 'Heritage', 'wp': '/heritage-culture-creative-industries-regeneration-day/', 'page': 'heritage'},
     {'name': 'Healthcare', 'wp': '/healthcare-day/', 'page': 'healthcare'},
     {'name': 'Education', 'wp': '/education-place-day/', 'page': 'education'},
+    {'name': 'Community Led Regeneration', 'wp': '/community-led-regeneration-day/', 'page': 'community-led-regeneration'},
 ]
 
 PAGES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'pages')
