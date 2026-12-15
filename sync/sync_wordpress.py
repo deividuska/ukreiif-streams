@@ -15,6 +15,7 @@ import difflib
 import html
 import os
 import re
+import ssl
 import sys
 import time
 import urllib.error
@@ -46,6 +47,11 @@ class Stop(Exception):
 
 # ---------- helpers ----------
 
+# Normal certificate checks, minus Python 3.13's extra strict mode: office networks that inspect
+# HTTPS use certificates that strict mode rejects ("CA cert does not include key usage extension").
+SSL_CONTEXT = ssl.create_default_context()
+SSL_CONTEXT.verify_flags &= ~getattr(ssl, 'VERIFY_X509_STRICT', 0)
+
 def fetch(url):
     # The query string skips the site's page cache, so we always see the latest version
     headers = {'User-Agent': 'ukreiif-streams-sync'}
@@ -54,7 +60,7 @@ def fetch(url):
         headers['X-Sync-Key'] = os.environ['SYNC_KEY']
     req = urllib.request.Request(f'{url}?sync={int(time.time())}', headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=30, context=SSL_CONTEXT) as r:
             return r.read().decode('utf-8')
     except urllib.error.HTTPError as e:
         by = 'Cloudflare' if 'cloudflare' in (e.headers.get('Server') or '').lower() else e.headers.get('Server') or 'the site'
